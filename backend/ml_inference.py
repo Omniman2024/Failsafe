@@ -44,8 +44,18 @@ def process_csv(file_path: str, db: Session, current_user: models.User):
     load_models()
     df = pd.read_csv(file_path)
     
-    if 'course_id' not in df.columns:
-        raise ValueError("Missing course_id column in CSV")
+    categorical_features = ['famsup', 'higher', 'internet', 'address', 'activities', 'romantic', 'sup_paid']
+    numeric_features = ['absentness', 'past_failures', 'study_time', 'health', 'Pjob', 'Pedu', 'famrel', 'Alc', 'unstructured_time']
+    features = categorical_features + numeric_features
+    
+    required_columns = ['id', 'name', 'roll_number', 'course_id'] + features
+    for col in required_columns:
+        if col not in df.columns:
+            raise ValueError(f"Missing required column in CSV: {col}")
+        
+        if df[col].isnull().any():
+            missing_row_idx = df[df[col].isnull()].index[0] + 2
+            raise ValueError(f"Missing data found in column '{col}' at row {missing_row_idx}. Please ensure all data is filled out completely.")
 
     from sqlalchemy import func
 
@@ -64,10 +74,6 @@ def process_csv(file_path: str, db: Session, current_user: models.User):
             raise ValueError(f"Course '{cid_str}' has not been assigned to any faculty yet. Please wait for HOD approval.")
         if course.faculty_id != current_user.id:
             raise ValueError(f"Course '{cid_str}' is not assigned to you. You can only upload data for your own courses.")
-
-    categorical_features = ['famsup', 'higher', 'internet', 'address', 'activities', 'romantic', 'sup_paid']
-    numeric_features = ['absentness', 'past_failures', 'study_time', 'health', 'Pjob', 'Pedu', 'famrel', 'Alc', 'unstructured_time']
-    features = categorical_features + numeric_features
     X = df[features]
     
     probs = model.predict_proba(X)
