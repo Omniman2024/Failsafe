@@ -4,9 +4,10 @@
 
 ---
 
-## 📑 Table of Contents
+##  Table of Contents
+
 1. [System Overview](#system-overview)
-2. [Application Previews & Walkthrough](#-application-previews--walkthrough)
+2. [Application Previews Walkthrough](#-application-previews--walkthrough)
 3. [Tech Stack](#tech-stack)
 4. [Prerequisites](#prerequisites)
 5. [MySQL Database Setup](#mysql-database-setup)
@@ -37,11 +38,11 @@ Faculty          →  Views Student Dashboard, Risk Levels, and Intervention Pla
 
 ---
 
-## 🖥️ Application Previews & Walkthrough
+##  Application Previews Walkthrough
 
 Here is a visual walk-through of FAILSAFE's comprehensive role-based workflow, from secure authentication to HOD verification and advanced predictive analysis:
 
-### 🔑 Authentication & Onboarding
+###  Authentication & Onboarding
 Secure registration and login screens enforce role-based access for Faculty and HODs, validating Faculty IDs against pre-registered university course lists.
 
 | Faculty & HOD Registration | Secure Sign-In Portal |
@@ -50,7 +51,7 @@ Secure registration and login screens enforce role-based access for Faculty and 
 
 ---
 
-### 👔 Head of Department (HOD) Workflows
+###  Head of Department (HOD) Workflows
 Department HODs are equipped with administrative panels to verify, approve, or reject newly registered faculty. Once approved, the faculty member's assigned courses are dynamically linked to their account.
 
 | HOD Pending Approvals Manager | HOD Departmental Dashboard |
@@ -59,7 +60,7 @@ Department HODs are equipped with administrative panels to verify, approve, or r
 
 ---
 
-### 📚 Faculty Dashboards & Data Ingestion
+###  Faculty Dashboards & Data Ingestion
 Faculty can manage their courses and perform fast, bulk student data ingestion via a drag-and-drop CSV upload portal, which automatically runs validation logic.
 
 | Faculty Home Dashboard | Bulk Student Data Upload (CSV) |
@@ -68,7 +69,7 @@ Faculty can manage their courses and perform fast, bulk student data ingestion v
 
 ---
 
-### 📈 Predictive Analytics & Explainable AI (SHAP)
+###  Predictive Analytics & Explainable AI (SHAP)
 Upon CSV upload, the machine learning pipeline predicts failure risks and immediately computes SHAP values. Faculty can search, filter, and drill down into individual student profiles to view visual feature impact charts and tailored academic intervention plans.
 
 | At-Risk Student Directory | Individual Explainable AI Dashboard |
